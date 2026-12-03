@@ -11,3 +11,6 @@ cikti/v_*.png
 cikti/uc_kare.png
 cikti/video_kareler.png
 cikti/v2_ozet.png
+node_modules/
+package-lock.json
+cikti/

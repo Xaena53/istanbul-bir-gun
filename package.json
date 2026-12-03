@@ -1,0 +1,7 @@
+{
+  "name": "istanbul-bir-gun",
+  "private": true,
+  "type": "module",
+  "description": "Gece harita zeminini çekmek için Playwright",
+  "devDependencies": { "playwright": "^1.48.0" }
+}

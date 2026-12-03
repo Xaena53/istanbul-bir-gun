@@ -1,7 +1,8 @@
 """İBB GTFS tarifelerinden hafta içi bir günün bütün seferlerini çıkarır ve her karede araçların yerini hesaplar.
   python araclar/hazirla.py
 Girdi: veri/ham/iett (İETT otobüs, Mart 2026), veri/ham/rayli (metro, tramvay, Marmaray, vapur, minibüs; 2023-2024)
-Çıktı: veri/kareler.npz (kare no, x, y, tür), veri/ag.npz (hat ağı çizgileri), veri/ozet.json
+Gerekir: veri/harita.json (harita.py), veri/ham/osm/yol_*.json (yol_indir.py, osm_oku.py)
+Çıktı: veri/kareler.npz (kare, x, y, tür, sefer), veri/ag.npz (güzergâh çizgileri), veri/ozet.json (yoldaki araç sayıları)
 """
 import json, os, sys, time
 import numpy as np, pandas as pd
