@@ -1,0 +1,28 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="maplibre-gl.css">
+<style>html,body,#h{margin:0;width:100%;height:100%;background:#03060a}</style></head><body><div id="h"></div>
+<script src="maplibre-gl.js"></script><script>
+// Gece uydu görüntüsü gibi koyu zemin: deniz en koyu, kara bir ton açık, yerleşim biraz daha; yazı ve sınır yok
+const RENK = { background: "#0c0f14", water: "#020408", waterway: "#020408", landuse_residential: "#151820", landcover_wood: "#0c1210",
+  landuse_park: "#0c1210", aeroway_area: "#12141a", road_pier: "#0c0f14", road_area_pier: "#0c0f14" };
+async function kur(merkez, zoom) {
+  const stil = await fetch("https://tiles.openfreemap.org/styles/dark").then((r) => r.json());
+  stil.layers = stil.layers.filter((l) => l.type !== "symbol" && !l.id.startsWith("boundary") && l.type !== "raster");
+  for (const l of stil.layers) {
+    const k = l.id.replace(/-/g, "_");
+    if (l.type === "background") l.paint["background-color"] = RENK.background;
+    else if (RENK[k] && l.type === "fill") { l.paint["fill-color"] = RENK[k]; l.paint["fill-opacity"] = 1; }
+    else if (RENK[k] && l.type === "line") l.paint["line-color"] = RENK[k];
+    else if (k === "building") l.paint["fill-color"] = "#14161c";
+    else if (k.startsWith("highway_motorway")) l.paint["line-color"] = k.endsWith("casing") ? "#2b2a29" : "#1f1e1d";
+    else if (k.startsWith("highway_major")) l.paint["line-color"] = k.endsWith("casing") ? "#25262a" : "#1b1c20";
+    else if (k === "highway_minor") l.paint["line-color"] = "#1a1c21";
+    else if (k.startsWith("railway")) l.paint["line-color"] = k.includes("dash") ? "#0c0f14" : "#22252c";
+    else if (k === "highway_path" || k.startsWith("aeroway")) l.layout = { ...(l.layout || {}), visibility: "none" };   // pistler siyah çizgi olarak çıkıyordu
+  }
+  window.harita = new maplibregl.Map({ container: "h", style: stil, center: merkez, zoom, interactive: false, attributionControl: false,
+    fadeDuration: 0, preserveDrawingBuffer: true, pixelRatio: 1 });
+  await new Promise((t) => harita.once("idle", t));
+}
+window.git = async (merkez, zoom) => { harita.jumpTo({ center: merkez, zoom }); await new Promise((t) => harita.once("idle", t)); };
+window.kur = kur;
+</script></body></html>

@@ -1,0 +1,13 @@
+veri/ham/
+veri/*.npz
+veri/zemin*.png
+veri/zemin_parca/
+veri/*.txt
+cikti/*.mp4
+cikti/*kare*.png
+cikti/*log*.txt
+__pycache__/
+cikti/v_*.png
+cikti/uc_kare.png
+cikti/video_kareler.png
+cikti/v2_ozet.png
